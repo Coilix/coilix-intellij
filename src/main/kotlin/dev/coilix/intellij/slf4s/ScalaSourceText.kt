@@ -1,4 +1,4 @@
-package com.scaling.slf4s.core
+package dev.coilix.intellij.slf4s
 
 /**
  * Removes comments from Scala source so that text-based checks do not see braces, annotations or members that

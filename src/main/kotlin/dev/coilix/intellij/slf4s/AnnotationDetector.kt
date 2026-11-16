@@ -1,4 +1,4 @@
-package com.scaling.slf4s.core
+package dev.coilix.intellij.slf4s
 
 import org.jetbrains.plugins.scala.lang.psi.api.toplevel.typedef.ScTypeDefinition
 

@@ -1,7 +1,5 @@
-package com.scaling.slf4s.scala
+package dev.coilix.intellij.slf4s
 
-import com.scaling.slf4s.core.AnnotationDetector
-import com.scaling.slf4s.core.ConflictGuard
 import org.jetbrains.plugins.scala.lang.psi.api.toplevel.typedef.ScTypeDefinition
 import org.jetbrains.plugins.scala.lang.psi.impl.toplevel.typedef.SyntheticMembersInjector
 import scala.jdk.javaapi.CollectionConverters

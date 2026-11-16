@@ -1,1 +1,1 @@
-rootProject.name = "Slf4sPlugin"
+rootProject.name = "coilix-intellij"

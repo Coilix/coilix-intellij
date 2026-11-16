@@ -4,8 +4,8 @@ plugins {
     alias(libs.plugins.intellijPlatform)
 }
 
-group = "com.scaling"
-version = "1.0.0-SNAPSHOT"
+group = "dev.coilix"
+version = "0.1.0-SNAPSHOT"
 
 // Set the JVM language level used to build the project.
 kotlin {
@@ -52,7 +52,7 @@ intellijPlatform {
         }
 
         changeNotes = """
-            Initial version
+            Initial version: IDE support for the `log` member of `@Slf4s`.
         """.trimIndent()
     }
 }

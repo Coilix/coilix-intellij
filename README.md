@@ -1,57 +1,48 @@
-# Slf4sPlugin
+# Coilix Framework dla IntelliJ IDEA
 
-Plugin IntelliJ dodaje semantyczne wsparcie dla adnotacji `@Slf4s` w kodzie Scala.
+Plugin IntelliJ IDEA ze wsparciem IDE dla frameworka [Coilix](https://github.com/Coilix/coilix) (Scala 3). To osobny produkt niż Coilix AI.
 
-## Co robi plugin
+| | |
+|---|---|
+| Id pluginu | `dev.coilix.intellij` (po publikacji w Marketplace nie da się go zmienić) |
+| Nazwa | Coilix Framework |
+| Pakiet | `dev.coilix.intellij`, każda funkcja w osobnym podpakiecie |
 
-- wykrywa `@Slf4s` (krotka nazwa, FQN, alias importu),
-- dodaje syntetyczny member `log`,
-- wystawia `log` jako `org.slf4j.Logger` (lub `AnyRef` jako fallback, gdy `slf4j-api` nie jest na classpath),
-- nie dodaje synthetic member, gdy klasa ma juz wlasny `log`.
+## Funkcje
 
-Mechanizm jest oparty o extension point Scala plugin: `syntheticMembersInjector`.
+| Funkcja | Pakiet | Opis |
+|---|---|---|
+| [`@Slf4s`](docs/features/slf4s.md) | `dev.coilix.intellij.slf4s` | syntetyczny member `log: org.slf4j.Logger`, ten sam, który dodaje plugin kompilatora Coilix |
 
-## Architektura
+Decyzje architektoniczne są w `docs/adr/`.
 
-- `src/main/kotlin/com/scaling/slf4s/core/AnnotationDetector.kt`
-- `src/main/kotlin/com/scaling/slf4s/core/ConflictGuard.kt`
-- `src/main/kotlin/com/scaling/slf4s/scala/LoggerTypeResolver.kt`
-- `src/main/kotlin/com/scaling/slf4s/scala/Slf4sSyntheticMembersInjector.kt`
-
-Decyzja architektoniczna jest opisana w `docs/adr-0001-slf4s-synthetic-members.md`.
-
-## Konfiguracja wersji
+## Wersje
 
 W `gradle.properties`:
 
-- `platformVersion` - wersja IntelliJ IDEA,
-- `scalaPluginVersion` - wersja Scala plugin,
-- `pluginSinceBuild` - minimalny build IDE.
+- `platformVersion`: wersja IntelliJ IDEA,
+- `scalaPluginVersion`: wersja pluginu Scala,
+- `pluginSinceBuild`: minimalny build IDE.
 
-Gdy tej wersji IDE lub pluginu Scala nie da sie pobrac (np. EAP), wskaz lokalne instalacje.
-Sciezki sa zalezne od maszyny, wiec podawaj je przez `-P` albo w `~/.gradle/gradle.properties`, nie w repo:
+Gdy danej wersji IDE albo pluginu Scala nie da się pobrać (np. EAP), wskaż lokalne instalacje. Ścieżki zależą od komputera, więc podawaj je przez `-P` albo w `~/.gradle/gradle.properties`, nie w repo:
 
 ```properties
 platformLocalPath=C:/Program Files/JetBrains/IntelliJ IDEA 262.4852.50
-scalaPluginLocalPath=C:/Users/Pawel/AppData/Roaming/JetBrains/IntelliJIdea2026.3/plugins/Scala
+scalaPluginLocalPath=C:/Users/<użytkownik>/AppData/Roaming/JetBrains/IntelliJIdea2026.3/plugins/Scala
 ```
 
-## Szybki start
+## Build i uruchamianie
 
-Wymagane jest Java 17+ do uruchamiania Gradle.
+Gradle wymaga Javy 17 lub nowszej.
 
 ```powershell
-Set-Location "C:\Users\Pawel\IdeaProjects\Slf4sPlugin"
-.\gradlew.bat runIde
+.\gradlew.bat test          # testy
+.\gradlew.bat runIde        # IDE w piaskownicy z pluginem
+.\gradlew.bat buildPlugin   # zip do instalacji z dysku: build/distributions/
 ```
 
-## Testy
+Instalacja z dysku: *Settings → Plugins → ⚙ → Install Plugin from Disk...* i wybór zipa z `build/distributions/`.
 
-Aktualnie sa testy jednostkowe logiki detekcji i konfliktow:
+## Publikacja
 
-```powershell
-Set-Location "C:\Users\Pawel\IdeaProjects\Slf4sPlugin"
-.\gradlew.bat test
-```
-
-Do testow integracyjnych resolve/completion w Scala PSI zalecane jest uruchamianie tych samych testow na minimum 2 kombinacjach `platformVersion` + `scalaPluginVersion`.
+Plugin nie jest jeszcze w JetBrains Marketplace. Repo zostaje prywatne, dopóki nie będzie licencji i pierwszej publikacji.

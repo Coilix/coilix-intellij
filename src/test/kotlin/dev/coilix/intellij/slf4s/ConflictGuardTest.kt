@@ -1,4 +1,4 @@
-package com.scaling.slf4s.core
+package dev.coilix.intellij.slf4s
 
 import kotlin.test.Test
 import kotlin.test.assertFalse

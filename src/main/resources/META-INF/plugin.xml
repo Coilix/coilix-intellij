@@ -1,36 +1,22 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
-    <id>com.scaling.Slf4sPlugin</id>
+    <!-- The ID is permanent once the plugin is published on JetBrains Marketplace. -->
+    <id>dev.coilix.intellij</id>
+    <name>Coilix Framework</name>
+    <vendor url="https://coilix.dev">Coilix</vendor>
 
-    <!-- Public plugin name should be written in Title Case.
-     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
-    <name>Slf4sPlugin</name>
-
-    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
-
-    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
-         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        Enter short description for your plugin here.<br>
-        <em>most HTML tags may be used</em>
+        IDE support for the <a href="https://coilix.dev">Coilix</a> framework for Scala 3.
+        <ul>
+            <li><code>@Slf4s</code>: the <code>log</code> member of type <code>org.slf4j.Logger</code> that the Coilix
+                compiler plugin adds is resolved, typed and completed in the editor.</li>
+        </ul>
         ]]></description>
 
-    <!-- Product and plugin compatibility requirements.
-         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
     <depends>com.intellij.modules.java</depends>
     <depends>org.intellij.scala</depends>
 
-    <resource-bundle>messages.MyMessageBundle</resource-bundle>
-
-    <!-- Extensions defined by the plugin.
-         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow id="MyToolWindow" factoryClass="com.scaling.MyToolWindowFactory"
-                    icon="AllIcons.Toolwindows.ToolWindowPalette"/>
-    </extensions>
     <extensions defaultExtensionNs="org.intellij.scala">
-        <syntheticMemberInjector implementation="com.scaling.slf4s.scala.Slf4sSyntheticMembersInjector"/>
+        <syntheticMemberInjector implementation="dev.coilix.intellij.slf4s.Slf4sSyntheticMembersInjector"/>
     </extensions>
 </idea-plugin>
