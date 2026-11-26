@@ -42,5 +42,37 @@ class ConflictGuardTest {
 
         assertFalse(guard.hasRealLogMember(code))
     }
-}
 
+    @Test
+    fun `finds an own logF and does not take logF for log`() {
+        val withLogF = """
+            @Slf4s
+            class Demo {
+              val logF = 1
+            }
+        """.trimIndent()
+        val withLog = """
+            @Slf4s
+            class Demo {
+              def log = logger
+            }
+        """.trimIndent()
+
+        assertTrue(guard.hasRealLogFMember(withLogF))
+        assertFalse(guard.hasRealLogMember(withLogF))
+        assertFalse(guard.hasRealLogFMember(withLog))
+    }
+
+    @Test
+    fun `ignores logF in comments`() {
+        val code = """
+            @Slf4s
+            class Demo {
+              // val logF = 1
+              def x = 1
+            }
+        """.trimIndent()
+
+        assertFalse(guard.hasRealLogFMember(code))
+    }
+}

@@ -52,7 +52,8 @@ intellijPlatform {
         }
 
         changeNotes = """
-            Initial version: IDE support for the `log` member of `@Slf4s`.
+            IDE support for the `log` member of `@Slf4s`, and for `logF`, the logger in IO that Coilix adds when
+            `dev.coilix.common.logging.IOLogger` is on the classpath.
         """.trimIndent()
     }
 }

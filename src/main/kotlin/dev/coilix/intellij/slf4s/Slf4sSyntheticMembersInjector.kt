@@ -15,9 +15,16 @@ class Slf4sSyntheticMembersInjector(
         conflictGuard.hasRealLogMember(source) -> emptySeq()
         else -> {
             val loggerType = loggerTypeResolver.resolveLoggerTypeOrFallback(source)
-            toSeq(listOf("def log: $loggerType"))
+            toSeq(listOf("def log: $loggerType") + effectfulLogger(source))
         }
     }
+
+    private fun effectfulLogger(source: ScTypeDefinition): List<String> =
+        if (!conflictGuard.hasRealLogFMember(source) && loggerTypeResolver.hasEffectfulLogger(source)) {
+            listOf("def logF: ${LoggerTypeResolver.EFFECTFUL_LOGGER_TYPE}")
+        } else {
+            emptyList()
+        }
 
     private fun emptySeq() = toSeq(emptyList())
 
