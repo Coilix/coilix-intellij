@@ -12,7 +12,7 @@ Plugin IntelliJ IDEA ze wsparciem IDE dla frameworka [Coilix](https://github.com
 
 | Funkcja | Pakiet | Opis |
 |---|---|---|
-| [`@Slf4s`](docs/features/slf4s.md) | `dev.coilix.intellij.slf4s` | syntetyczny member `log: org.slf4j.Logger`, ten sam, który dodaje plugin kompilatora Coilix |
+| [`@Slf4s`](docs/features/slf4s.md) | `dev.coilix.intellij.slf4s` | syntetyczne membery `log: org.slf4j.Logger` i `logF: IOLogger`, te same, które dodaje plugin kompilatora Coilix |
 
 Decyzje architektoniczne są w `docs/adr/`.
 
