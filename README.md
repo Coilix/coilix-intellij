@@ -4,7 +4,7 @@ Plugin IntelliJ IDEA ze wsparciem IDE dla frameworka [Coilix](https://github.com
 
 | | |
 |---|---|
-| Id pluginu | `dev.coilix.intellij` (po publikacji w Marketplace nie da się go zmienić) |
+| Id pluginu | `dev.coilix.framework` (po publikacji w Marketplace nie da się go zmienić; JetBrains nie dopuszcza słowa „intellij” w id, ADR-0003) |
 | Nazwa | Coilix Framework |
 | Pakiet | `dev.coilix.intellij`, każda funkcja w osobnym podpakiecie |
 
@@ -24,7 +24,7 @@ W `gradle.properties`:
 - `scalaPluginVersion`: wersja pluginu Scala,
 - `pluginSinceBuild`: minimalny build IDE.
 
-Gdy danej wersji IDE albo pluginu Scala nie da się pobrać (np. EAP), wskaż lokalne instalacje. Ścieżki zależą od komputera, więc podawaj je przez `-P` albo w `~/.gradle/gradle.properties`, nie w repo:
+Obie wersje są pobierane z repozytoriów JetBrains, tak samo lokalnie i w CI. Gdy danej wersji nie da się pobrać (np. EAP), wskaż lokalne instalacje. Ścieżki zależą od komputera, więc podawaj je przez `-P` albo w `~/.gradle/gradle.properties`, nie w repo:
 
 ```properties
 platformLocalPath=C:/Program Files/JetBrains/IntelliJ IDEA 262.4852.50
@@ -52,10 +52,22 @@ Nowe wersje IDE pokazuje potem jak zwykłe aktualizacje pluginów.
 
 Do testów lokalnego builda: *Settings → Plugins → ⚙ → Install Plugin from Disk...* i wybór zipa z `build/distributions/`.
 
-## Publikacja
+## CI i publikacja
 
-1. Podnieś `pluginVersion` w `gradle.properties` i zatwierdź zmiany.
-2. Uruchom `.\scripts\publish.ps1`. Skrypt buduje zip, kopiuje go z `updatePlugins.xml` do `intellij/` na gałęzi `gh-pages` repo `Coilix/coilix` i wypycha.
+Każdy PR i push na `master` przechodzi `test`, `verifyPluginStructure`, `verifyPlugin` i `buildPlugin` (workflow `ci.yml`). Wydanie ([ADR-0003](docs/adr/0003-ci-and-tag-releases.md)):
+
+1. Podnieś `pluginVersion` w `gradle.properties` w PR i scal go.
+2. Daj tag na `master` i wypchnij go:
+
+   ```powershell
+   git checkout master; git pull
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+
+3. Workflow `release.yml` sprawdza tag, buduje plugin, wrzuca zip i `updatePlugins.xml` do `intellij/` na gałęzi `gh-pages` repo `Coilix/coilix` i tworzy GitHub Release. IDE pokaże aktualizację samo.
+
+Gdy CI nie działa, to samo robi ręcznie `.\scripts\publish.ps1` na `master`.
 
 ## Licencja
 

@@ -11,5 +11,5 @@
 - [ ] The pull request covers one feature or one fix, and its title describes the whole change.
 - [ ] Commits are signed off (`git commit -s`).
 - [ ] Commits and this description do not mention AI tools (no `Co-Authored-By` for AI tools, no "Generated with" lines).
-- [ ] `./gradlew test verifyPluginStructure buildPlugin` passes.
+- [ ] `./gradlew test verifyPluginStructure verifyPlugin buildPlugin` passes.
 - [ ] Every new class has tests, and a bug fix has a regression test.
