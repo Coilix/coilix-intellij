@@ -1,8 +1,8 @@
 name: Release
 
-# A tag vX.Y.Z on master publishes version X.Y.Z (ADR-0002): the zip and updatePlugins.xml go to intellij/ on the
-# gh-pages branch of Coilix/coilix, served at https://docs.coilix.dev/intellij/updatePlugins.xml, and the zip is
-# attached to a GitHub release.
+# A tag vX.Y.Z on master publishes version X.Y.Z (ADR-0003): the zip and updatePlugins.xml go to the gh-pages branch
+# of this repository, served at https://plugins.coilix.dev/updatePlugins.xml, and the zip is attached to a GitHub
+# release. Only GITHUB_TOKEN is used, no secrets.
 on:
   push:
     tags: ["v*"]
@@ -44,29 +44,31 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Test, verify and build the plugin
         run: ./gradlew test verifyPluginStructure verifyPlugin buildPlugin updatePluginsXml
-      - name: Check out gh-pages of Coilix/coilix
-        uses: actions/checkout@v7
-        with:
-          repository: Coilix/coilix
-          ref: gh-pages
-          path: pages
-          ssh-key: ${{ secrets.COILIX_PAGES_DEPLOY_KEY }}
       - name: Publish to the plugin repository
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           zip="build/distributions/coilix-intellij-$VERSION.zip"
-          mkdir -p pages/intellij
-          if [ -e "pages/intellij/$(basename "$zip")" ]; then
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            git fetch --quiet origin gh-pages
+            git worktree add pages origin/gh-pages
+            git -C pages switch --quiet -C gh-pages
+          else
+            git worktree add --orphan -b gh-pages pages
+          fi
+          if [ -e "pages/$(basename "$zip")" ]; then
             echo "::error::Version $VERSION is already published"
             exit 1
           fi
-          cp "$zip" build/distributions/updatePlugins.xml pages/intellij/
+          # Older zips stay, so a broken version can be rolled back by pointing updatePlugins.xml at the previous one.
+          cp "$zip" build/distributions/updatePlugins.xml site/index.html pages/
+          echo "plugins.coilix.dev" > pages/CNAME
+          touch pages/.nojekyll
           cd pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add intellij
-          git commit --quiet -m "Publish Coilix Framework IntelliJ plugin $VERSION (coilix-intellij ${GITHUB_SHA::7})"
+          git add -A
+          git commit --quiet -m "Publish Coilix Framework IntelliJ plugin $VERSION (${GITHUB_SHA::7})"
           git push --quiet origin gh-pages
       - name: Create the GitHub release
         env:

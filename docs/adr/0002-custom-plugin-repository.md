@@ -2,7 +2,7 @@
 
 ## Status
 
-Przyjęta.
+Przyjęta. Miejsce publikacji i sposób wydania zmienił [ADR-0003](0003-ci-and-tag-releases.md): `https://plugins.coilix.dev/updatePlugins.xml` z gałęzi `gh-pages` tego repo, publikowane przez CI po tagu.
 
 ## Kontekst
 
