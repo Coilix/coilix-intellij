@@ -22,6 +22,9 @@ repositories {
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
 dependencies {
     testImplementation(kotlin("test"))
+    // BasePlatformTestCase is a JUnit 4 TestCase; the vintage engine runs it on the same JUnit Platform as the rest.
+    testImplementation("junit:junit:4.13.2")
+    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.10.1")
     // Machine-specific overrides (pass with -P or put in ~/.gradle/gradle.properties), e.g. for EAP builds
     // that are not downloadable from JetBrains repositories.
     val platformLocalPath = providers.gradleProperty("platformLocalPath").orNull
@@ -63,6 +66,8 @@ intellijPlatform {
         }
 
         changeNotes = """
+            Fixes `log` and `logF` showing as unresolved with the Scala plugin 2026.3.
+
             IDE support for the `log` member of `@Slf4s`, and for `logF`, the logger in IO that Coilix adds when
             `dev.coilix.common.logging.IOLogger` is on the classpath.
         """.trimIndent()
@@ -79,8 +84,7 @@ tasks {
     }
 
     test {
-        // The IDE classpath brings junit-vintage built against a different JUnit Platform; our tests are JUnit 5.
-        useJUnitPlatform { excludeEngines("junit-vintage") }
+        useJUnitPlatform()
     }
 
     // The custom plugin repository (ADR-0002): the IDE reads this file and downloads the zip next to it.
