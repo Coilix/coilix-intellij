@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "dev.coilix"
-version = "0.1.0-SNAPSHOT"
+version = providers.gradleProperty("pluginVersion").get()
 
 // Set the JVM language level used to build the project.
 kotlin {
@@ -62,6 +62,37 @@ tasks {
     test {
         // The IDE classpath brings junit-vintage built against a different JUnit Platform; our tests are JUnit 5.
         useJUnitPlatform { excludeEngines("junit-vintage") }
+    }
+
+    // The custom plugin repository (ADR-0002): the IDE reads this file and downloads the zip next to it.
+    val updatePluginsXml by registering {
+        group = "intellij platform"
+        description = "Writes updatePlugins.xml for the custom plugin repository next to the plugin zip."
+        val archiveName = named<Zip>("buildPlugin").flatMap { it.archiveFileName }
+        val repositoryUrl = providers.gradleProperty("pluginRepositoryUrl")
+        val sinceBuild = providers.gradleProperty("pluginSinceBuild")
+        val pluginVersion = version.toString()
+        val output = layout.buildDirectory.file("distributions/updatePlugins.xml")
+        inputs.property("archiveName", archiveName)
+        inputs.property("repositoryUrl", repositoryUrl)
+        inputs.property("sinceBuild", sinceBuild)
+        inputs.property("pluginVersion", pluginVersion)
+        outputs.file(output)
+        doLast {
+            output.get().asFile.writeText(
+                """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <plugins>
+                  <plugin id="dev.coilix.intellij" url="${repositoryUrl.get().trimEnd('/')}/${archiveName.get()}" version="$pluginVersion">
+                    <idea-version since-build="${sinceBuild.get()}"/>
+                    <name>Coilix Framework</name>
+                    <vendor url="https://coilix.dev">Coilix</vendor>
+                    <description>IDE support for the Coilix framework for Scala 3.</description>
+                  </plugin>
+                </plugins>
+                """.trimIndent() + "\n",
+            )
+        }
     }
 
     wrapper {

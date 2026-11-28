@@ -41,8 +41,20 @@ Gradle wymaga Javy 17 lub nowszej.
 .\gradlew.bat buildPlugin   # zip do instalacji z dysku: build/distributions/
 ```
 
-Instalacja z dysku: *Settings → Plugins → ⚙ → Install Plugin from Disk...* i wybór zipa z `build/distributions/`.
+## Instalacja
+
+Plugin jest w [repozytorium pluginów](docs/adr/0002-custom-plugin-repository.md) na stronie Coilix:
+
+1. *Settings → Plugins → ⚙ → Manage Plugin Repositories...* i dodaj `https://docs.coilix.dev/intellij/updatePlugins.xml`.
+2. W zakładce *Marketplace* wyszukaj „Coilix Framework” i zainstaluj.
+
+Nowe wersje IDE pokazuje potem jak zwykłe aktualizacje pluginów.
+
+Do testów lokalnego builda: *Settings → Plugins → ⚙ → Install Plugin from Disk...* i wybór zipa z `build/distributions/`.
 
 ## Publikacja
 
-Plugin nie jest jeszcze w JetBrains Marketplace. Repo zostaje prywatne, dopóki nie będzie licencji i pierwszej publikacji.
+1. Podnieś `pluginVersion` w `gradle.properties` i zatwierdź zmiany.
+2. Uruchom `.\scripts\publish.ps1`. Skrypt buduje zip, kopiuje go z `updatePlugins.xml` do `intellij/` na gałęzi `gh-pages` repo `Coilix/coilix` i wypycha.
+
+Repo zostaje prywatne, dopóki nie będzie licencji i publikacji w JetBrains Marketplace. Publiczny jest tylko zip.
