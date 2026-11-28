@@ -34,6 +34,7 @@ dependencies {
             local(platformLocalPath)
         }
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
+        pluginVerifier()
 
         // Add plugin dependencies for compilation here:
         bundledPlugin("com.intellij.java")
@@ -46,6 +47,16 @@ dependencies {
 }
 
 intellijPlatform {
+    // verifyPlugin checks binary compatibility with the IDE the plugin is built against, in CI and before a release.
+    pluginVerification {
+        ides {
+            create(
+                org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdea,
+                providers.gradleProperty("platformVersion").get(),
+            )
+        }
+    }
+
     pluginConfiguration {
         ideaVersion {
             sinceBuild = providers.gradleProperty("pluginSinceBuild")
@@ -73,7 +84,7 @@ tasks {
     }
 
     // The custom plugin repository (ADR-0002): the IDE reads this file and downloads the zip next to it.
-    val updatePluginsXml by registering {
+    register("updatePluginsXml") {
         group = "intellij platform"
         description = "Writes updatePlugins.xml for the custom plugin repository next to the plugin zip."
         val archiveName = named<Zip>("buildPlugin").flatMap { it.archiveFileName }
@@ -91,7 +102,7 @@ tasks {
                 """
                 <?xml version="1.0" encoding="UTF-8"?>
                 <plugins>
-                  <plugin id="dev.coilix.intellij" url="${repositoryUrl.get().trimEnd('/')}/${archiveName.get()}" version="$pluginVersion">
+                  <plugin id="dev.coilix.framework" url="${repositoryUrl.get().trimEnd('/')}/${archiveName.get()}" version="$pluginVersion">
                     <idea-version since-build="${sinceBuild.get()}"/>
                     <name>Coilix Framework</name>
                     <vendor url="https://coilix.dev">Coilix</vendor>

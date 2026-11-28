@@ -16,7 +16,7 @@ Thank you for helping. This repository holds the IntelliJ IDEA plugin for the [C
 4. Before opening a pull request, run:
 
    ```sh
-   ./gradlew test verifyPluginStructure buildPlugin
+   ./gradlew test verifyPluginStructure verifyPlugin buildPlugin
    ```
 
    A bug fix starts with a regression test (`BasePlatformTestCase` or a plain unit test).

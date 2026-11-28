@@ -1,0 +1,77 @@
+name: Release
+
+# A tag vX.Y.Z on master publishes version X.Y.Z (ADR-0002): the zip and updatePlugins.xml go to intellij/ on the
+# gh-pages branch of Coilix/coilix, served at https://docs.coilix.dev/intellij/updatePlugins.xml, and the zip is
+# attached to a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check the tag against master and pluginVersion
+        id: version
+        run: |
+          version=$(sed -n 's/^pluginVersion=//p' gradle.properties | tr -d '[:space:]')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match pluginVersion=$version in gradle.properties"
+            exit 1
+          fi
+          case "$version" in *SNAPSHOT*) echo "::error::A SNAPSHOT is never published"; exit 1;; esac
+          git fetch --quiet origin master
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+            echo "::error::Tag $GITHUB_REF_NAME points to a commit that is not on master"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Test, verify and build the plugin
+        run: ./gradlew test verifyPluginStructure verifyPlugin buildPlugin updatePluginsXml
+      - name: Check out gh-pages of Coilix/coilix
+        uses: actions/checkout@v7
+        with:
+          repository: Coilix/coilix
+          ref: gh-pages
+          path: pages
+          ssh-key: ${{ secrets.COILIX_PAGES_DEPLOY_KEY }}
+      - name: Publish to the plugin repository
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          zip="build/distributions/coilix-intellij-$VERSION.zip"
+          mkdir -p pages/intellij
+          if [ -e "pages/intellij/$(basename "$zip")" ]; then
+            echo "::error::Version $VERSION is already published"
+            exit 1
+          fi
+          cp "$zip" build/distributions/updatePlugins.xml pages/intellij/
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intellij
+          git commit --quiet -m "Publish Coilix Framework IntelliJ plugin $VERSION (coilix-intellij ${GITHUB_SHA::7})"
+          git push --quiet origin gh-pages
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "build/distributions/coilix-intellij-$VERSION.zip" \
+            --title "Coilix Framework $VERSION" --generate-notes --verify-tag
