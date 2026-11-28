@@ -59,6 +59,14 @@ intellijPlatform {
 }
 
 tasks {
+    // Apache-2.0 travels with the binary: LICENSE and NOTICE go to META-INF of the plugin jar.
+    jar {
+        metaInf {
+            from(layout.projectDirectory.file("LICENSE"))
+            from(layout.projectDirectory.file("NOTICE"))
+        }
+    }
+
     test {
         // The IDE classpath brings junit-vintage built against a different JUnit Platform; our tests are JUnit 5.
         useJUnitPlatform { excludeEngines("junit-vintage") }

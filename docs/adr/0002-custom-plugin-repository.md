@@ -18,7 +18,7 @@ Repo `coilix-intellij` jest prywatne, dopóki nie ma licencji i publikacji w Jet
 
 ## Konsekwencje
 
-- Zip pluginu jest publiczny, a kod źródłowy zostaje prywatny.
+- Zip pluginu jest publiczny. Kod jest na licencji Apache 2.0, a repo można upublicznić niezależnie od tej decyzji.
 - Adres repozytorium dodaje się w IDE raz. Potem nowe wersje przychodzą jak aktualizacje z Marketplace.
 - Starsze zipy zostają w `intellij/`, więc wycofanie wersji polega na skierowaniu `updatePlugins.xml` na poprzedni zip. Wtedy trzeba podnieść wersję, bo IDE nie robi downgrade'u.
 - Gdy plugin trafi do Marketplace, to repozytorium można wygasić. Id `dev.coilix.intellij` zostaje bez zmian.

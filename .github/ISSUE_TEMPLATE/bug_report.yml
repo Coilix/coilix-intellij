@@ -1,0 +1,37 @@
+name: Bug report
+description: The editor shows something different from what the Coilix compiler does.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not report security issues here, see [SECURITY.md](https://github.com/Coilix/coilix-intellij/blob/master/SECURITY.md).
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: IntelliJ IDEA, Scala plugin and Coilix versions
+      placeholder: IntelliJ IDEA 2026.3 (263.7307.353), Scala plugin 2026.3.801, Coilix 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What the editor shows (red code, wrong type, missing completion) and what you expected. Include the IDE exception if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How to reproduce
+      description: The smallest Scala code that shows the problem.
+      render: scala
+    validations:
+      required: true

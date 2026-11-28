@@ -57,4 +57,10 @@ Do testów lokalnego builda: *Settings → Plugins → ⚙ → Install Plugin fr
 1. Podnieś `pluginVersion` w `gradle.properties` i zatwierdź zmiany.
 2. Uruchom `.\scripts\publish.ps1`. Skrypt buduje zip, kopiuje go z `updatePlugins.xml` do `intellij/` na gałęzi `gh-pages` repo `Coilix/coilix` i wypycha.
 
-Repo zostaje prywatne, dopóki nie będzie licencji i publikacji w JetBrains Marketplace. Publiczny jest tylko zip.
+## Licencja
+
+Plugin jest na [licencji Apache 2.0](LICENSE), tak jak framework Coilix. Zasady kontrybucji (DCO, `git commit -s`) są w [CONTRIBUTING.md](CONTRIBUTING.md), a zgłaszanie podatności w [SECURITY.md](SECURITY.md).
+
+## Znaki towarowe
+
+Coilix Framework to niezależny projekt, niepowiązany z JetBrains s.r.o. i przez nią niepopierany. IntelliJ IDEA jest znakiem towarowym JetBrains s.r.o.
