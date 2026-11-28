@@ -15,13 +15,13 @@ class Slf4sSyntheticMembersInjector(
         conflictGuard.hasRealLogMember(source) -> emptySeq()
         else -> {
             val loggerType = loggerTypeResolver.resolveLoggerTypeOrFallback(source)
-            toSeq(listOf("def log: $loggerType") + effectfulLogger(source))
+            toSeq(listOf(logMember(loggerType)) + effectfulLogger(source))
         }
     }
 
     private fun effectfulLogger(source: ScTypeDefinition): List<String> =
         if (!conflictGuard.hasRealLogFMember(source) && loggerTypeResolver.hasEffectfulLogger(source)) {
-            listOf("def logF: ${LoggerTypeResolver.EFFECTFUL_LOGGER_TYPE}")
+            listOf(logFMember())
         } else {
             emptyList()
         }
@@ -29,5 +29,13 @@ class Slf4sSyntheticMembersInjector(
     private fun emptySeq() = toSeq(emptyList())
 
     private fun toSeq(values: List<String>) = CollectionConverters.asScala(values).toSeq()
+
+    companion object {
+        // The Scala plugin parses injected text as a definition, so a member without a body fails to parse and takes
+        // every other member of this injector with it. `???` is never run: the compiler plugin supplies the real body.
+        fun logMember(loggerType: String): String = "def log: $loggerType = ???"
+
+        fun logFMember(): String = "def logF: ${LoggerTypeResolver.EFFECTFUL_LOGGER_TYPE} = ???"
+    }
 }
 
