@@ -43,9 +43,9 @@ Gradle wymaga Javy 17 lub nowszej.
 
 ## Instalacja
 
-Plugin jest w [repozytorium pluginów](docs/adr/0002-custom-plugin-repository.md) na stronie Coilix:
+Plugin jest w [repozytorium pluginów](docs/adr/0002-custom-plugin-repository.md) pod `plugins.coilix.dev`:
 
-1. *Settings → Plugins → ⚙ → Manage Plugin Repositories...* i dodaj `https://docs.coilix.dev/intellij/updatePlugins.xml`.
+1. *Settings → Plugins → ⚙ → Manage Plugin Repositories...* i dodaj `https://plugins.coilix.dev/updatePlugins.xml`.
 2. W zakładce *Marketplace* wyszukaj „Coilix Framework” i zainstaluj.
 
 Nowe wersje IDE pokazuje potem jak zwykłe aktualizacje pluginów.
@@ -65,7 +65,7 @@ Każdy PR i push na `master` przechodzi `test`, `verifyPluginStructure`, `verify
    git push origin v0.2.0
    ```
 
-3. Workflow `release.yml` sprawdza tag, buduje plugin, wrzuca zip i `updatePlugins.xml` do `intellij/` na gałęzi `gh-pages` repo `Coilix/coilix` i tworzy GitHub Release. IDE pokaże aktualizację samo.
+3. Workflow `release.yml` sprawdza tag, buduje plugin, wrzuca zip i `updatePlugins.xml` na gałąź `gh-pages` tego repo (GitHub Pages pod `plugins.coilix.dev`) i tworzy GitHub Release. IDE pokaże aktualizację samo.
 
 Gdy CI nie działa, to samo robi ręcznie `.\scripts\publish.ps1` na `master`.
 
