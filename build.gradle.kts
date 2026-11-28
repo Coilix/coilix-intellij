@@ -24,7 +24,7 @@ dependencies {
     testImplementation(kotlin("test"))
     // BasePlatformTestCase is a JUnit 4 TestCase; the vintage engine runs it on the same JUnit Platform as the rest.
     testImplementation("junit:junit:4.13.2")
-    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.10.1")
+    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:6.1.3")
     // Machine-specific overrides (pass with -P or put in ~/.gradle/gradle.properties), e.g. for EAP builds
     // that are not downloadable from JetBrains repositories.
     val platformLocalPath = providers.gradleProperty("platformLocalPath").orNull
