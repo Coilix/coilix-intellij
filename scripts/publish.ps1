@@ -8,7 +8,7 @@ $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 
 $version = (Select-String -Path gradle.properties -Pattern '^pluginVersion=(.+)$').Matches[0].Groups[1].Value.Trim()
-if ($version -match 'SNAPSHOT') { throw "pluginVersion=$version: a SNAPSHOT is never published" }
+if ($version -match 'SNAPSHOT') { throw "pluginVersion=${version}: a SNAPSHOT is never published" }
 if (git status --porcelain) { throw 'The working tree has uncommitted changes: commit them first, so the zip matches a commit' }
 
 & .\gradlew.bat buildPlugin updatePluginsXml --quiet
@@ -34,7 +34,7 @@ try {
     git -C $pages commit --quiet -m "Publish Coilix Framework IntelliJ plugin $version (coilix-intellij $commit)"
     git -C $pages push --quiet origin gh-pages
     if ($LASTEXITCODE -ne 0) { throw 'Could not push gh-pages' }
-    Write-Host "Published $version: https://docs.coilix.dev/intellij/updatePlugins.xml"
+    Write-Host "Published ${version}: https://docs.coilix.dev/intellij/updatePlugins.xml"
 }
 finally {
     Remove-Item -Recurse -Force $pages
